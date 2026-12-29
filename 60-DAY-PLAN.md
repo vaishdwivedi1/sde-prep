@@ -1,1172 +1,911 @@
-# Complete 60-Day SDE-2 Preparation Plan
+# 60-Day SDE-2 Preparation Plan
 
-This is the day-wise execution plan for the repository. Every day contains:
+A day-wise execution plan covering a practical full-stack project, Java + JavaScript fundamentals, system design, and DSA.
 
-- **A — Project:** a practical full-stack milestone.
-- **B — Java + JavaScript:** core concepts to study and implement.
-- **C — System design:** one system to design from requirements to trade-offs.
-- **D — DSA:** five practice problems.
+## Daily budget
 
-**Daily budget:** 4 hours — Project 90 min, DSA 75 min, System Design 45 min, Java + JavaScript 30 min.
+| Track                 |        Time |
+| --------------------- | ----------: |
+| Project (A)           |      90 min |
+| DSA (D)               |      75 min |
+| System design (C)     |      45 min |
+| Java + JavaScript (B) |      30 min |
+| **Total**             | **4 hours** |
 
-> DSA note: the earlier outline specified five slots per day but did not contain named problems or links. The assignments below fill those slots with a curated LeetCode practice set. A few final-day assignments are deliberately selected from your own error log so revision targets your actual weak areas.
+**Important DSA rule:** The listed problems are a practice pool, not a requirement to rush through every problem. In 75 minutes, aim for 1–2 meaningful solves plus review. If a problem takes too long, record the exact gap and move on. Revisit failed, hinted, or slow problems using the revision schedule rather than repeatedly restarting the entire sheet.
 
-## How to submit your daily work
+## How to submit daily work
 
 Suggested commit format:
 
 ```text
-day-01: build personal task manager and solve array problems
+day-01: build personal task manager and solve array/hash-map problems
 day-02: add authentication flow and revise two pointers
 ```
 
-For each day, create a short note in the relevant folder. For DSA, include intuition, approach, complexity, edge cases, and whether you solved independently.
+For each day, create a short note in the relevant folder. For DSA, record intuition, approach, complexity, edge cases, and whether you solved independently.
+
+## DSA progression and graph-specific boundary
+
+The sequence is deliberate: arrays/hash maps → two pointers → sliding window → binary search → linked lists → stacks/queues → trees → tries/grids → graph fundamentals → topological sorting → shortest paths → MST/DSU/advanced graph concepts → DP → mixed revision.
+
+### Graphs: what to solve deeply
+
+Solve representative problems and become implementation-ready for:
+
+1. BFS and DFS traversals.
+2. Connected components and grid traversal.
+3. Undirected and directed cycle detection.
+4. Bipartite graph detection.
+5. Topological sort using Kahn's algorithm and DFS.
+6. Dijkstra using a min-heap (roughly 3–4 representative problems).
+
+### Graphs: what to understand after Dijkstra
+
+For the remaining algorithms, learn the intuition, when to use them, Java implementation, complexity, and one dry run. Do not grind 5–10 variations per algorithm.
+
+- Bellman-Ford: negative edges and negative-cycle detection.
+- Floyd-Warshall: all-pairs shortest paths.
+- Modified Dijkstra: Minimum Effort Path and similar state/edge-cost variations.
+- Cheapest Flights Within K Stops and Count Ways to Arrive at Destination: recognize the changed constraints/state.
+- DSU: path compression and union by size/rank.
+- Prim's and Kruskal's: minimum spanning trees and when each is useful.
+- SCC (Kosaraju) and Bridges: understand the core low-link/reachability idea and implementation.
+
+**Graph completion standard:** BFS, DFS, cycle detection, bipartite detection, topological sort, and Dijkstra should be implementable without notes. Bellman-Ford, Floyd-Warshall, modified shortest paths, DSU/MST, SCC, and Bridges should be explainable and recognizable without excessive problem grinding.
 
 ---
 
 ## Day 01
 
-**A — Project (90 min):** Personal task manager — React UI, Express API, PostgreSQL tasks and CRUD validation
+**A — Project (90 min):** Personal task manager — React UI, Express CRUD API, PostgreSQL tasks and validation
 
-**B — Java + JavaScript (30 min):** Java: classes, objects, constructors | JavaScript: scope, let/const/var, data types
+**B — Java + JavaScript (30 min):** Java: classes, objects, constructors | JS: scope, let/const/var, primitive vs reference types
 
-**C — System design (45 min):** Design a URL shortener
+**C — System design (45 min):** URL shortener
 
 **D — DSA (75 min):**
-1. [Two Sum](https://leetcode.com/problems/two-sum/)
-2. [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
-3. [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
-4. [Group Anagrams](https://leetcode.com/problems/group-anagrams/)
-5. [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Two Sum; Contains Duplicate; Valid Anagram
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 02
 
-**A — Project (90 min):** Authentication starter — signup/login screens, password hashing, JWT access flow
+**A — Project (90 min):** Authentication — signup/login, password hashing, JWT access flow
 
-**B — Java + JavaScript (30 min):** Java: encapsulation, access modifiers | JavaScript: functions, closures
+**B — Java + JavaScript (30 min):** Java: encapsulation, access modifiers | JS: functions, closures
 
-**C — System design (45 min):** Design authentication and session management
+**C — System design (45 min):** Authentication and session management
 
 **D — DSA (75 min):**
-1. [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
-2. [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
-3. [3Sum](https://leetcode.com/problems/3sum/)
-4. [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
-5. [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Group Anagrams; Product of Array Except Self; Top K Frequent Elements
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 03
 
 **A — Project (90 min):** Role-based dashboard — roles, permissions, protected routes and API middleware
 
-**B — Java + JavaScript (30 min):** Java: inheritance and polymorphism | JavaScript: this, call, apply, bind
+**B — Java + JavaScript (30 min):** Java: inheritance, polymorphism | JS: this, call, apply, bind
 
-**C — System design (45 min):** Design role-based access control for a SaaS product
+**C — System design (45 min):** RBAC for a SaaS product
 
 **D — DSA (75 min):**
-1. [Binary Search](https://leetcode.com/problems/binary-search/)
-2. [Search Insert Position](https://leetcode.com/problems/search-insert-position/)
-3. [Find First and Last Position](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
-4. [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
-5. [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Valid Palindrome; Two Sum II; 3Sum
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 04
 
-**A — Project (90 min):** File upload service — React upload UI, Express multipart handling, Cloudinary
+**A — Project (90 min):** File upload — React upload UI, Express multipart handling, Cloudinary
 
-**B — Java + JavaScript (30 min):** Java: abstraction and interfaces | JavaScript: promises and async/await
+**B — Java + JavaScript (30 min):** Java: abstraction, interfaces | JS: promises, async/await
 
-**C — System design (45 min):** Design an image/file upload service
+**C — System design (45 min):** Image/file upload service
 
 **D — DSA (75 min):**
-1. [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
-2. [Min Stack](https://leetcode.com/problems/min-stack/)
-3. [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
-4. [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
-5. [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Search Insert Position; Binary Search; Find First and Last Position
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 05
 
-**A — Project (90 min):** Product catalogue — PostgreSQL schema, filtering, sorting and pagination
+**A — Project (90 min):** Product catalogue — PostgreSQL schema, filtering, sorting, pagination
 
-**B — Java + JavaScript (30 min):** Java: abstract class vs interface | JavaScript: arrays and higher-order methods
+**B — Java + JavaScript (30 min):** Java: abstract class vs interface | JS: arrays and higher-order methods
 
-**C — System design (45 min):** Design an e-commerce product catalogue
+**C — System design (45 min):** E-commerce catalogue
 
 **D — DSA (75 min):**
-1. [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
-2. [Insert Interval](https://leetcode.com/problems/insert-interval/)
-3. [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
-4. [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
-5. [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Container With Most Water; Trapping Rain Water; Remove Duplicates from Sorted Array
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 06
 
-**A — Project (90 min):** Search and filter API — indexes, query parameters and debounced React search
+**A — Project (90 min):** Search/filter API — indexes, query parameters, debounced React search
 
-**B — Java + JavaScript (30 min):** Java: collections overview | JavaScript: Map, Set and object semantics
+**B — Java + JavaScript (30 min):** Java: collections overview | JS: Map, Set, object semantics
 
-**C — System design (45 min):** Design search autocomplete
+**C — System design (45 min):** Search autocomplete
 
 **D — DSA (75 min):**
-1. [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
-2. [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
-3. [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-4. [Permutation in String](https://leetcode.com/problems/permutation-in-string/)
-5. [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Longest Substring Without Repeating Characters; Longest Repeating Character Replacement; Permutation in String
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 07
 
-**A — Project (90 min):** Mini Kanban board — drag/drop columns, task status and optimistic UI
+**A — Project (90 min):** Mini Kanban — drag/drop columns, task status and optimistic UI
 
-**B — Java + JavaScript (30 min):** Java: List, Set, Map internals | JavaScript: event loop and microtasks
+**B — Java + JavaScript (30 min):** Java: List, Set, Map internals | JS: event loop and microtasks
 
-**C — System design (45 min):** Design a task management board
+**C — System design (45 min):** Task management board
 
 **D — DSA (75 min):**
-1. [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
-2. [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
-3. [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
-4. [Reorder List](https://leetcode.com/problems/reorder-list/)
-5. [Remove Nth Node From End](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Minimum Window Substring; Find All Anagrams in a String; Max Consecutive Ones III
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 08
 
 **A — Project (90 min):** Comments and activity feed — relational modelling and cursor pagination
 
-**B — Java + JavaScript (30 min):** Java: equals/hashCode and immutability | JavaScript: prototypes and prototype chain
+**B — Java + JavaScript (30 min):** Java: equals/hashCode, immutability | JS: prototypes and prototype chain
 
-**C — System design (45 min):** Design an activity feed
+**C — System design (45 min):** Activity feed
 
 **D — DSA (75 min):**
-1. [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/)
-2. [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
-3. [LRU Cache](https://leetcode.com/problems/lru-cache/)
-4. [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
-5. [Sort List](https://leetcode.com/problems/sort-list/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Reverse Linked List; Merge Two Sorted Lists; Linked List Cycle
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 09
 
 **A — Project (90 min):** Notification preferences — user settings and in-app notification list
 
-**B — Java + JavaScript (30 min):** Java: exceptions and custom exceptions | JavaScript: error handling and custom errors
+**B — Java + JavaScript (30 min):** Java: exceptions and custom exceptions | JS: error handling and custom errors
 
-**C — System design (45 min):** Design an in-app notification system
+**C — System design (45 min):** In-app notification system
 
 **D — DSA (75 min):**
-1. [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/)
-2. [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
-3. [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
-4. [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)
-5. [Same Tree](https://leetcode.com/problems/same-tree/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Remove Nth Node From End; Reorder List; Add Two Numbers
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 10
 
 **A — Project (90 min):** Admin analytics — aggregate SQL queries and dashboard charts
 
-**B — Java + JavaScript (30 min):** Java: generics | JavaScript: modules and destructuring
+**B — Java + JavaScript (30 min):** Java: generics | JS: modules and destructuring
 
-**C — System design (45 min):** Design an analytics dashboard
+**C — System design (45 min):** Analytics dashboard
 
 **D — DSA (75 min):**
-1. [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/)
-2. [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/)
-3. [Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/)
-4. [Lowest Common Ancestor of a BST](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
-5. [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Valid Parentheses; Min Stack; Evaluate Reverse Polish Notation
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 11
 
 **A — Project (90 min):** Shopping cart — cart items, quantity updates and price calculation
 
-**B — Java + JavaScript (30 min):** Java: Comparator and Comparable | JavaScript: reduce, map, filter
+**B — Java + JavaScript (30 min):** Java: Comparator and Comparable | JS: map, filter, reduce
 
-**C — System design (45 min):** Design a shopping cart
+**C — System design (45 min):** Shopping cart
 
 **D — DSA (75 min):**
-1. [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
-2. [Construct Binary Tree from Preorder and Inorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
-3. [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
-4. [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
-5. [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Daily Temperatures; Largest Rectangle in Histogram; Online Stock Span
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 12
 
 **A — Project (90 min):** Checkout flow — address, order summary and server-side price validation
 
-**B — Java + JavaScript (30 min):** Java: streams basics | JavaScript: shallow vs deep copy
+**B — Java + JavaScript (30 min):** Java: streams basics | JS: shallow vs deep copy
 
-**C — System design (45 min):** Design checkout and order placement
+**C — System design (45 min):** Checkout and order placement
 
 **D — DSA (75 min):**
-1. [Implement Trie](https://leetcode.com/problems/implement-trie-prefix-tree/)
-2. [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
-3. [Word Search II](https://leetcode.com/problems/word-search-ii/)
-4. [Number of Islands](https://leetcode.com/problems/number-of-islands/)
-5. [Max Area of Island](https://leetcode.com/problems/max-area-of-island/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Merge Intervals; Insert Interval; Non-overlapping Intervals
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 13
 
 **A — Project (90 min):** Inventory service — stock table, atomic decrement and low-stock warning
 
-**B — Java + JavaScript (30 min):** Java: Optional and functional interfaces | JavaScript: event delegation and DOM events
+**B — Java + JavaScript (30 min):** Java: Optional, functional interfaces | JS: event delegation and DOM events
 
-**C — System design (45 min):** Design inventory management
+**C — System design (45 min):** Inventory management
 
 **D — DSA (75 min):**
-1. [Clone Graph](https://leetcode.com/problems/clone-graph/)
-2. [Course Schedule](https://leetcode.com/problems/course-schedule/)
-3. [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
-4. [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/)
-5. [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Meeting Rooms; Meeting Rooms II; Koko Eating Bananas
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 14
 
 **A — Project (90 min):** Order history — transactions, joins and pagination
 
-**B — Java + JavaScript (30 min):** Java: JDBC and prepared statements | JavaScript: fetch, AbortController
+**B — Java + JavaScript (30 min):** Java: JDBC and prepared statements | JS: fetch, AbortController
 
-**C — System design (45 min):** Design order history and read models
+**C — System design (45 min):** Order history and read models
 
 **D — DSA (75 min):**
-1. [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/)
-2. [Number of Connected Components](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/)
-3. [Redundant Connection](https://leetcode.com/problems/redundant-connection/)
-4. [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
-5. [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Search in Rotated Sorted Array; Find Minimum in Rotated Sorted Array; Capacity To Ship Packages Within D Days
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 15
 
-**A — Project (90 min):** Review and hardening — validation, tests, logging and API error format
+**A — Project (90 min):** Review/hardening — validation, tests, logging and consistent API errors
 
-**B — Java + JavaScript (30 min):** Java: unit testing with JUnit concepts | JavaScript: Jest/Vitest testing concepts
+**B — Java + JavaScript (30 min):** Java: JUnit concepts | JS: Jest/Vitest testing concepts
 
-**C — System design (45 min):** Design a rate limiter
+**C — System design (45 min):** Rate limiter
 
 **D — DSA (75 min):**
-1. [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
-2. [Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/)
-3. [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/)
-4. [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
-5. [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Time Based Key-Value Store; Find Median from Data Stream; Kth Largest Element in an Array
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 16
 
 **A — Project (90 min):** REST API versioning — versioned routes, DTO mapping and consistent errors
 
-**B — Java + JavaScript (30 min):** Java: JVM, JRE, JDK | JavaScript: browser runtime vs Node.js runtime
+**B — Java + JavaScript (30 min):** Java: JVM, JRE, JDK | JS: browser runtime vs Node runtime
 
-**C — System design (45 min):** Design an API gateway
+**C — System design (45 min):** API gateway
 
 **D — DSA (75 min):**
-1. [Combination Sum](https://leetcode.com/problems/combination-sum/)
-2. [Subsets](https://leetcode.com/problems/subsets/)
-3. [Permutations](https://leetcode.com/problems/permutations/)
-4. [Subsets II](https://leetcode.com/problems/subsets-ii/)
-5. [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Binary tree: Inorder Traversal; Maximum Depth; Same Tree
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 17
 
 **A — Project (90 min):** Background job runner — job table, worker process and retry status
 
-**B — Java + JavaScript (30 min):** Java: threads and Runnable | JavaScript: worker threads and event loop
+**B — Java + JavaScript (30 min):** Java: threads and Runnable | JS: worker threads and event loop
 
-**C — System design (45 min):** Design a background job processing system
+**C — System design (45 min):** Background job processing
 
 **D — DSA (75 min):**
-1. [Word Search](https://leetcode.com/problems/word-search/)
-2. [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
-3. [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
-4. [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/)
-5. [N-Queens](https://leetcode.com/problems/n-queens/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Diameter of Binary Tree; Balanced Binary Tree; Invert Binary Tree
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 18
 
 **A — Project (90 min):** Email simulation — templates, queue abstraction and delivery status
 
-**B — Java + JavaScript (30 min):** Java: synchronization and locks | JavaScript: Promise.all, allSettled, race, any
+**B — Java + JavaScript (30 min):** Java: synchronization and locks | JS: Promise.all, allSettled, race, any
 
-**C — System design (45 min):** Design an email delivery service
+**C — System design (45 min):** Email delivery service
 
 **D — DSA (75 min):**
-1. [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
-2. [House Robber](https://leetcode.com/problems/house-robber/)
-3. [House Robber II](https://leetcode.com/problems/house-robber-ii/)
-4. [Decode Ways](https://leetcode.com/problems/decode-ways/)
-5. [Coin Change](https://leetcode.com/problems/coin-change/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Binary Tree Level Order Traversal; Right Side View; Lowest Common Ancestor of a BST
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 19
 
 **A — Project (90 min):** Webhook receiver — signature verification, event log and idempotency key
 
-**B — Java + JavaScript (30 min):** Java: volatile and atomic types | JavaScript: idempotency and retry patterns
+**B — Java + JavaScript (30 min):** Java: volatile and atomic types | JS: idempotency and retry patterns
 
-**C — System design (45 min):** Design a webhook delivery platform
+**C — System design (45 min):** Webhook delivery platform
 
 **D — DSA (75 min):**
-1. [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
-2. [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
-3. [Unique Paths](https://leetcode.com/problems/unique-paths/)
-4. [Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
-5. [Word Break](https://leetcode.com/problems/word-break/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Validate Binary Search Tree; Kth Smallest Element in a BST; Construct Binary Tree from Preorder and Inorder
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 20
 
 **A — Project (90 min):** Audit log — immutable events and searchable history
 
-**B — Java + JavaScript (30 min):** Java: ExecutorService and thread pools | JavaScript: streams and backpressure
+**B — Java + JavaScript (30 min):** Java: ExecutorService and thread pools | JS: streams and backpressure
 
-**C — System design (45 min):** Design an audit logging system
+**C — System design (45 min):** Audit logging system
 
 **D — DSA (75 min):**
-1. [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
-2. [Edit Distance](https://leetcode.com/problems/edit-distance/)
-3. [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/)
-4. [Target Sum](https://leetcode.com/problems/target-sum/)
-5. [Interleaving String](https://leetcode.com/problems/interleaving-string/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Binary Tree Maximum Path Sum; Serialize and Deserialize Binary Tree; Subtree of Another Tree
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 21
 
 **A — Project (90 min):** Real-time chat foundation — Socket.IO connection and one-to-one messages
 
-**B — Java + JavaScript (30 min):** Java: CompletableFuture | JavaScript: WebSocket lifecycle
+**B — Java + JavaScript (30 min):** Java: CompletableFuture | JS: WebSocket lifecycle
 
-**C — System design (45 min):** Design a real-time chat system
+**C — System design (45 min):** Real-time chat system
 
 **D — DSA (75 min):**
-1. [Jump Game](https://leetcode.com/problems/jump-game/)
-2. [Jump Game II](https://leetcode.com/problems/jump-game-ii/)
-3. [Gas Station](https://leetcode.com/problems/gas-station/)
-4. [Candy](https://leetcode.com/problems/candy/)
-5. [Partition Labels](https://leetcode.com/problems/partition-labels/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Maximum Width of Binary Tree; All Nodes Distance K in Binary Tree; Binary Tree Zigzag Level Order Traversal
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 22
 
-**A — Project (90 min):** Group chat — rooms, membership and message persistence in MongoDB
+**A — Project (90 min):** Group chat — rooms, membership and MongoDB message persistence
 
-**B — Java + JavaScript (30 min):** Java: concurrent collections | JavaScript: Node.js clustering and process model
+**B — Java + JavaScript (30 min):** Java: concurrent collections | JS: Node clustering and process model
 
-**C — System design (45 min):** Design group messaging
+**C — System design (45 min):** Group messaging
 
 **D — DSA (75 min):**
-1. [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
-2. [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
-3. [Task Scheduler](https://leetcode.com/problems/task-scheduler/)
-4. [Reorganize String](https://leetcode.com/problems/reorganize-string/)
-5. [Hand of Straights](https://leetcode.com/problems/hand-of-straights/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Implement Trie; Design Add and Search Words; Word Search
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 23
 
 **A — Project (90 min):** Message delivery state — sent/delivered/read cursors and unread counts
 
-**B — Java + JavaScript (30 min):** Java: deadlocks and thread safety | JavaScript: race conditions and cancellation
+**B — Java + JavaScript (30 min):** Java: deadlocks, thread safety | JS: race conditions and cancellation
 
-**C — System design (45 min):** Design message delivery and read receipts
+**C — System design (45 min):** Message delivery and read receipts
 
 **D — DSA (75 min):**
-1. [Design Twitter](https://leetcode.com/problems/design-twitter/)
-2. [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/)
-3. [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/)
-4. [LRU Cache](https://leetcode.com/problems/lru-cache/)
-5. LFU Cache — [search on LeetCode](https://leetcode.com/problemset/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Number of Islands; Max Area of Island; Clone Graph
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 24
 
 **A — Project (90 min):** Chat attachments — Cloudinary upload, metadata and access checks
 
-**B — Java + JavaScript (30 min):** Java: serialization basics | JavaScript: buffers and streams
+**B — Java + JavaScript (30 min):** Java: serialization basics | JS: buffers and streams
 
-**C — System design (45 min):** Design media storage and CDN delivery
+**C — System design (45 min):** Media storage and CDN delivery
 
 **D — DSA (75 min):**
-1. [Car Fleet](https://leetcode.com/problems/car-fleet/)
-2. [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
-3. [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
-4. [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
-5. Minimum Number of K Consecutive Bit Flips — [search on LeetCode](https://leetcode.com/problemset/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Course Schedule; Course Schedule II; Find if Path Exists in Graph
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 25
 
 **A — Project (90 min):** Chat search — text indexes, filters and pagination
 
-**B — Java + JavaScript (30 min):** Java: SQL joins and indexes | JavaScript: debouncing and throttling
+**B — Java + JavaScript (30 min):** Java: SQL joins and indexes | JS: debouncing and throttling
 
-**C — System design (45 min):** Design message search
+**C — System design (45 min):** Message search
 
 **D — DSA (75 min):**
-1. [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
-2. [Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
-3. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
-4. [Find Peak Element](https://leetcode.com/problems/find-peak-element/)
-5. [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Rotting Oranges; Pacific Atlantic Water Flow; Is Graph Bipartite?
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 26
 
 **A — Project (90 min):** Multi-tenant organizations — organization-scoped data and membership middleware
 
-**B — Java + JavaScript (30 min):** Java: SOLID principles | JavaScript: composition and module boundaries
+**B — Java + JavaScript (30 min):** Java: SOLID principles | JS: composition and module boundaries
 
-**C — System design (45 min):** Design a multi-tenant SaaS architecture
+**C — System design (45 min):** Multi-tenant SaaS architecture
 
 **D — DSA (75 min):**
-1. [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
-2. [Walls and Gates](https://leetcode.com/problems/walls-and-gates/)
-3. [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/)
-4. [Word Ladder](https://leetcode.com/problems/word-ladder/)
-5. [Open the Lock](https://leetcode.com/problems/open-the-lock/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Graph fundamentals: BFS; DFS; Number of Provinces
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 27
 
-**A — Project (90 min):** Team and project permissions — resource-level authorization
+**A — Project (90 min):** Team/project permissions — resource-level authorization
 
-**B — Java + JavaScript (30 min):** Java: design patterns — Strategy and Factory | JavaScript: dependency injection patterns
+**B — Java + JavaScript (30 min):** Java: Strategy and Factory | JS: dependency injection patterns
 
-**C — System design (45 min):** Design authorization for a multi-tenant application
+**C — System design (45 min):** Authorization for multi-tenant apps
 
 **D — DSA (75 min):**
-1. [Course Schedule III](https://leetcode.com/problems/course-schedule-iii/)
-2. [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/)
-3. [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
-4. [Network Delay Time](https://leetcode.com/problems/network-delay-time/)
-5. [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Undirected cycle detection; Directed cycle detection; Redundant Connection (DSU introduction only)
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 28
 
-**A — Project (90 min):** Redis caching layer — cache-aside for frequently read data
+**A — Project (90 min):** Redis caching — cache-aside for frequently read data
 
-**B — Java + JavaScript (30 min):** Java: cache implementation and eviction | JavaScript: caching and memoization
+**B — Java + JavaScript (30 min):** Java: cache implementation and eviction | JS: caching and memoization
 
-**C — System design (45 min):** Design a distributed cache
+**C — System design (45 min):** Distributed cache
 
 **D — DSA (75 min):**
-1. [LRU Cache](https://leetcode.com/problems/lru-cache/)
-2. LFU Cache — [search on LeetCode](https://leetcode.com/problemset/)
-3. [Design Browser History](https://leetcode.com/problems/design-browser-history/)
-4. [Design Underground System](https://leetcode.com/problems/design-underground-system/)
-5. [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Bipartite graph BFS/DFS revision; Topological Sort using Kahn's algorithm; Topological Sort using DFS
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 29
 
 **A — Project (90 min):** Distributed rate limiter — fixed window and token bucket simulation
 
-**B — Java + JavaScript (30 min):** Java: atomicity and CAS | JavaScript: distributed coordination concepts
+**B — Java + JavaScript (30 min):** Java: atomicity and CAS | JS: distributed coordination concepts
 
-**C — System design (45 min):** Design a distributed rate limiter
+**C — System design (45 min):** Distributed rate limiter
 
 **D — DSA (75 min):**
-1. [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
-2. [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/)
-3. [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
-4. [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
-5. [First Missing Positive](https://leetcode.com/problems/first-missing-positive/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Course Schedule; Course Schedule II; Alien Dictionary (recognize ordering constraints; optional)
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 30
 
 **A — Project (90 min):** Performance pass — query plans, indexes, React rendering and profiling
 
-**B — Java + JavaScript (30 min):** Java: garbage collection | JavaScript: memory leaks and performance profiling
+**B — Java + JavaScript (30 min):** Java: garbage collection | JS: memory leaks and profiling
 
-**C — System design (45 min):** Design a highly available API service
+**C — System design (45 min):** Highly available API service
 
 **D — DSA (75 min):**
-1. [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/)
-2. [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/)
-3. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
-4. [Basic Calculator](https://leetcode.com/problems/basic-calculator/)
-5. [Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Dijkstra with priority queue; Network Delay Time; Path With Minimum Effort (modified Dijkstra)
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 31
 
 **A — Project (90 min):** Payment intent service — create intent, validate amount and persist state
 
-**B — Java + JavaScript (30 min):** Java: BigDecimal and money representation | JavaScript: floating-point precision
+**B — Java + JavaScript (30 min):** Java: BigDecimal and money representation | JS: floating-point precision
 
-**C — System design (45 min):** Design a payment gateway
+**C — System design (45 min):** Payment gateway
 
 **D — DSA (75 min):**
-1. [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
-2. [Rotate Image](https://leetcode.com/problems/rotate-image/)
-3. [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
-4. [Game of Life](https://leetcode.com/problems/game-of-life/)
-5. [Word Search](https://leetcode.com/problems/word-search/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Dijkstra revision: shortest path in weighted graph; Cheapest Flights Within K Stops (bounded relaxations); Count Ways to Arrive at Destination
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 32
 
 **A — Project (90 min):** Wallet ledger — immutable debit/credit entries and balance derivation
 
-**B — Java + JavaScript (30 min):** Java: transaction boundaries | JavaScript: transaction workflow and state machines
+**B — Java + JavaScript (30 min):** Java: transaction boundaries | JS: transaction workflow and state machines
 
-**C — System design (45 min):** Design a wallet and double-entry ledger
+**C — System design (45 min):** Wallet and double-entry ledger
 
 **D — DSA (75 min):**
-1. [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge/)
-2. [Evaluate Division](https://leetcode.com/problems/evaluate-division/)
-3. [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/)
-4. [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/)
-5. [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Bellman-Ford: understand negative edges/cycles, implement once; no problem grind
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 33
 
 **A — Project (90 min):** Idempotent payment API — request keys and duplicate submission protection
 
-**B — Java + JavaScript (30 min):** Java: isolation levels | JavaScript: retries and idempotency keys
+**B — Java + JavaScript (30 min):** Java: isolation levels | JS: retries and idempotency keys
 
-**C — System design (45 min):** Design an idempotent payment system
+**C — System design (45 min):** Idempotent payment system
 
 **D — DSA (75 min):**
-1. [Coin Change II](https://leetcode.com/problems/coin-change-ii/)
-2. [Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/)
-3. [Perfect Squares](https://leetcode.com/problems/perfect-squares/)
-4. [Integer Break](https://leetcode.com/problems/integer-break/)
-5. [Maximal Square](https://leetcode.com/problems/maximal-square/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Floyd-Warshall: all-pairs shortest paths, implementation and complexity; one matrix walkthrough
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 34
 
 **A — Project (90 min):** Payment reconciliation — compare internal transactions with provider records
 
-**B — Java + JavaScript (30 min):** Java: JDBC transactions | JavaScript: batch processing
+**B — Java + JavaScript (30 min):** Java: JDBC transactions | JS: batch processing
 
-**C — System design (45 min):** Design payment reconciliation
+**C — System design (45 min):** Payment reconciliation
 
 **D — DSA (75 min):**
-1. [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
-2. [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
-3. [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
-4. [Best Time to Buy and Sell Stock III](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/)
-5. [Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Prim's MST: understand and implement; one small graph walkthrough
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 35
 
 **A — Project (90 min):** Refund workflow — partial refunds, state transitions and audit history
 
-**B — Java + JavaScript (30 min):** Java: enums and state pattern | JavaScript: finite state machines
+**B — Java + JavaScript (30 min):** Java: enums and State pattern | JS: finite state machines
 
-**C — System design (45 min):** Design refunds and payment failure recovery
+**C — System design (45 min):** Refunds and payment failure recovery
 
 **D — DSA (75 min):**
-1. [Burst Balloons](https://leetcode.com/problems/burst-balloons/)
-2. [Minimum Cost to Cut a Stick](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
-3. [Stone Game](https://leetcode.com/problems/stone-game/)
-4. [Stone Game II](https://leetcode.com/problems/stone-game-ii/)
-5. [Cherry Pickup](https://leetcode.com/problems/cherry-pickup/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Kruskal's MST + DSU: understand, implement and compare with Prim's
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 36
 
 **A — Project (90 min):** Market watchlist — symbols, quotes and live price updates
 
-**B — Java + JavaScript (30 min):** Java: producer-consumer | JavaScript: WebSocket and event-driven design
+**B — Java + JavaScript (30 min):** Java: producer-consumer | JS: WebSocket and event-driven design
 
-**C — System design (45 min):** Design a real-time stock market data platform
+**C — System design (45 min):** Real-time stock market data platform
 
 **D — DSA (75 min):**
-1. [Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/)
-2. [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)
-3. [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/)
-4. [Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/)
-5. [IPO](https://leetcode.com/problems/ipo/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- DSU: path compression, union by size/rank; Number of Provinces or Redundant Connection walkthrough
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 37
 
 **A — Project (90 min):** Order book simulator — bids, asks and price-time priority
 
-**B — Java + JavaScript (30 min):** Java: PriorityQueue and heaps | JavaScript: heap implementation
+**B — Java + JavaScript (30 min):** Java: PriorityQueue and heaps | JS: heap implementation
 
-**C — System design (45 min):** Design a stock exchange order book
+**C — System design (45 min):** Stock exchange order book
 
 **D — DSA (75 min):**
-1. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
-2. [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/)
-3. [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
-4. [Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/)
-5. [Maximum Performance of a Team](https://leetcode.com/problems/maximum-performance-of-a-team/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- SCC: Kosaraju intuition and implementation; one directed-graph walkthrough
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 38
 
 **A — Project (90 min):** Trade execution simulator — order matching and trade records
 
-**B — Java + JavaScript (30 min):** Java: concurrency control | JavaScript: event loop under load
+**B — Java + JavaScript (30 min):** Java: concurrency control | JS: event loop under load
 
-**C — System design (45 min):** Design an order matching engine
+**C — System design (45 min):** Order matching engine
 
 **D — DSA (75 min):**
-1. [Course Schedule](https://leetcode.com/problems/course-schedule/)
-2. [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
-3. [Parallel Courses](https://leetcode.com/problems/parallel-courses/)
-4. [Minimum Number of Semesters](https://leetcode.com/problems/parallel-courses-iii/)
-5. [Sort Items by Groups Respecting Dependencies](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Bridges/articulation points: low-link intuition and implementation; one small graph walkthrough
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 39
 
 **A — Project (90 min):** Fraud rules — configurable thresholds and rule evaluation
 
-**B — Java + JavaScript (30 min):** Java: Strategy and Chain of Responsibility | JavaScript: rule engine patterns
+**B — Java + JavaScript (30 min):** Java: Strategy and Chain of Responsibility | JS: rule engine patterns
 
-**C — System design (45 min):** Design a fraud detection system
+**C — System design (45 min):** Fraud detection system
 
 **D — DSA (75 min):**
-1. [Word Ladder](https://leetcode.com/problems/word-ladder/)
-2. Word Ladder II — [search on LeetCode](https://leetcode.com/problemset/)
-3. [Bus Routes](https://leetcode.com/problems/bus-routes/)
-4. [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
-5. [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Graph consolidation: BFS/DFS, cycle detection, bipartite, topo sort; explain when each applies
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 40
 
 **A — Project (90 min):** Fraud review queue — risk score, manual review and case history
 
-**B — Java + JavaScript (30 min):** Java: PriorityQueue and comparators | JavaScript: queue processing
+**B — Java + JavaScript (30 min):** Java: PriorityQueue and comparators | JS: queue processing
 
-**C — System design (45 min):** Design a fraud review pipeline
+**C — System design (45 min):** Fraud review pipeline
 
 **D — DSA (75 min):**
-1. [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/)
-2. Russian Doll Envelopes — [search on LeetCode](https://leetcode.com/problemset/)
-3. [Delete and Earn](https://leetcode.com/problems/delete-and-earn/)
-4. [Paint House](https://leetcode.com/problems/paint-house/)
-5. Minimum Difficulty of a Job Schedule — [search on LeetCode](https://leetcode.com/problemset/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Graph consolidation: Dijkstra, Bellman-Ford, Floyd-Warshall, modified Dijkstra; compare use cases
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 41
 
 **A — Project (90 min):** Payment webhook processor — signature validation and event deduplication
 
-**B — Java + JavaScript (30 min):** Java: exception strategy and retries | JavaScript: exponential backoff
+**B — Java + JavaScript (30 min):** Java: exception strategy and retries | JS: exponential backoff
 
-**C — System design (45 min):** Design reliable provider webhooks
+**C — System design (45 min):** Reliable provider webhooks
 
 **D — DSA (75 min):**
-1. [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
-2. Container With Most Water — [search on LeetCode](https://leetcode.com/problemset/)
-3. [3Sum](https://leetcode.com/problems/3sum/)
-4. 4Sum — [search on LeetCode](https://leetcode.com/problemset/)
-5. Substring with Concatenation of All Words — [search on LeetCode](https://leetcode.com/problemset/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Graph consolidation: DSU, Prim, Kruskal, SCC, Bridges; implementation recall without new problem grinding
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 42
 
 **A — Project (90 min):** Notification service — announcements and message notifications with preferences
 
-**B — Java + JavaScript (30 min):** Java: ExecutorService review | JavaScript: Socket.IO rooms and acknowledgements
+**B — Java + JavaScript (30 min):** Java: ExecutorService review | JS: Socket.IO rooms and acknowledgements
 
-**C — System design (45 min):** Design a notification platform
+**C — System design (45 min):** Notification platform
 
 **D — DSA (75 min):**
-1. [Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/)
-2. [First Missing Positive](https://leetcode.com/problems/first-missing-positive/)
-3. [Set Mismatch](https://leetcode.com/problems/set-mismatch/)
-4. [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
-5. [Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Dynamic programming: Climbing Stairs; House Robber; House Robber II
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 43
 
 **A — Project (90 min):** Observability — structured logs, metrics, traces and correlation IDs
 
-**B — Java + JavaScript (30 min):** Java: logging and profiling | JavaScript: Node.js diagnostics
+**B — Java + JavaScript (30 min):** Java: logging and profiling | JS: Node diagnostics
 
-**C — System design (45 min):** Design observability for a distributed system
+**C — System design (45 min):** Observability for distributed systems
 
 **D — DSA (75 min):**
-1. [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-2. [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
-3. [Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/)
-4. [Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/)
-5. [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Decode Ways; Coin Change; Longest Increasing Subsequence
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 44
 
-**A — Project (90 min):** Security hardening — rate limits, input validation, secure headers and secrets
+**A — Project (90 min):** Security hardening — rate limits, validation, secure headers and secrets
 
-**B — Java + JavaScript (30 min):** Java: secure coding and object validation | JavaScript: XSS, CSRF and CORS
+**B — Java + JavaScript (30 min):** Java: secure coding and object validation | JS: XSS, CSRF and CORS
 
-**C — System design (45 min):** Design secure APIs for a fintech application
+**C — System design (45 min):** Secure fintech APIs
 
 **D — DSA (75 min):**
-1. [Accounts Merge](https://leetcode.com/problems/accounts-merge/)
-2. [Number of Provinces](https://leetcode.com/problems/number-of-provinces/)
-3. [Making a Large Island](https://leetcode.com/problems/making-a-large-island/)
-4. [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/)
-5. [Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Unique Paths; Minimum Path Sum; Word Break
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 45
 
 **A — Project (90 min):** Deployment pipeline — Dockerize services and configure CI checks
 
-**B — Java + JavaScript (30 min):** Java: build lifecycle and classpath | JavaScript: npm scripts and environment configuration
+**B — Java + JavaScript (30 min):** Java: build lifecycle and classpath | JS: npm scripts and environment config
 
-**C — System design (45 min):** Design deployment and rollback for a web service
+**C — System design (45 min):** Deployment and rollback
 
 **D — DSA (75 min):**
-1. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
-2. [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/)
-3. [Wildcard Matching](https://leetcode.com/problems/wildcard-matching/)
-4. Scramble String — [search on LeetCode](https://leetcode.com/problemset/)
-5. [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Longest Common Subsequence; Edit Distance; Partition Equal Subset Sum
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 46
 
 **A — Project (90 min):** Ticket booking app — seat inventory, booking holds and expiry
 
-**B — Java + JavaScript (30 min):** Java: JDBC and connection pools | JavaScript: browser storage and tab coordination
+**B — Java + JavaScript (30 min):** Java: JDBC and connection pools | JS: browser storage and tab coordination
 
-**C — System design (45 min):** Design BookMyShow / ticket booking
+**C — System design (45 min):** BookMyShow/ticket booking
 
 **D — DSA (75 min):**
-1. [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
-2. [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
-3. [My Calendar I](https://leetcode.com/problems/my-calendar-i/)
-4. [My Calendar II](https://leetcode.com/problems/my-calendar-ii/)
-5. [Employee Free Time](https://leetcode.com/problems/employee-free-time/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Target Sum; Coin Change II; Combination Sum IV
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 47
 
 **A — Project (90 min):** URL analytics dashboard — click events, aggregation and charts
 
-**B — Java + JavaScript (30 min):** Java: Spring Boot and dependency injection | JavaScript: HTTP, CORS and security
+**B — Java + JavaScript (30 min):** Java: Spring Boot and dependency injection | JS: HTTP, CORS and security
 
-**C — System design (45 min):** Design URL analytics
+**C — System design (45 min):** URL analytics
 
 **D — DSA (75 min):**
-1. [Design Hit Counter](https://leetcode.com/problems/design-hit-counter/)
-2. [Logger Rate Limiter](https://leetcode.com/problems/logger-rate-limiter/)
-3. [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/)
-4. [Online Stock Span](https://leetcode.com/problems/online-stock-span/)
-5. [Snapshot Array](https://leetcode.com/problems/snapshot-array/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Best Time to Buy and Sell Stock; Stock II; Stock with Cooldown
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 48
 
 **A — Project (90 min):** Webhook delivery service — outbound events, retries and delivery attempts
 
-**B — Java + JavaScript (30 min):** Java: REST controllers and idempotency | JavaScript: HTTP semantics and retry policy
+**B — Java + JavaScript (30 min):** Java: REST controllers and idempotency | JS: HTTP semantics and retry policy
 
-**C — System design (45 min):** Design a webhook delivery system
+**C — System design (45 min):** Webhook delivery system
 
 **D — DSA (75 min):**
-1. Dungeon Game — [search on LeetCode](https://leetcode.com/problemset/)
-2. [Cherry Pickup](https://leetcode.com/problems/cherry-pickup/)
-3. [Stone Game](https://leetcode.com/problems/stone-game/)
-4. [Burst Balloons](https://leetcode.com/problems/burst-balloons/)
-5. [Minimum Cost to Cut a Stick](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Stock III; Stock IV; Jump Game
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 49
 
 **A — Project (90 min):** Mini Jira — tickets, sprints, workflow transitions and activity history
 
-**B — Java + JavaScript (30 min):** Java: JPA vs JDBC | JavaScript: React reconciliation
+**B — Java + JavaScript (30 min):** Java: JPA vs JDBC | JS: React reconciliation
 
-**C — System design (45 min):** Design Jira / issue tracking
+**C — System design (45 min):** Jira/issue tracking
 
 **D — DSA (75 min):**
-1. [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/)
-2. [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/)
-3. [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/)
-4. [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
-5. [Network Delay Time](https://leetcode.com/problems/network-delay-time/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Jump Game II; Gas Station; Candy
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 50
 
 **A — Project (90 min):** Mini Slack — channels, DMs, threads, reactions and read cursors
 
-**B — Java + JavaScript (30 min):** Java: concurrency and thread safety | JavaScript: React hooks and stale closures
+**B — Java + JavaScript (30 min):** Java: concurrency and thread safety | JS: React hooks and stale closures
 
-**C — System design (45 min):** Design Slack
+**C — System design (45 min):** Slack
 
 **D — DSA (75 min):**
-1. [Design Twitter](https://leetcode.com/problems/design-twitter/)
-2. [All O(1) Data Structure](https://leetcode.com/problems/all-oone-data-structure/)
-3. LFU Cache — [search on LeetCode](https://leetcode.com/problemset/)
-4. [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/)
-5. [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Merge k Sorted Lists; Task Scheduler; Reorganize String
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 51
 
 **A — Project (90 min):** Announcement management — audience targeting, scheduling and read status
 
-**B — Java + JavaScript (30 min):** Java: JVM and garbage collection | JavaScript: React performance
+**B — Java + JavaScript (30 min):** Java: JVM and garbage collection | JS: React performance
 
-**C — System design (45 min):** Design enterprise announcements
+**C — System design (45 min):** Enterprise announcements
 
 **D — DSA (75 min):**
-1. [Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras/)
-2. [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/)
-3. [Maximum Width of Binary Tree](https://leetcode.com/problems/maximum-width-of-binary-tree/)
-4. [Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/)
-5. [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Kth Closest Points to Origin; Top K Frequent Words; Find K Pairs with Smallest Sums
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 52
 
-**A — Project (90 min):** Distributed notification simulator — queue, workers, retries and dead-letter queue
+**A — Project (90 min):** Distributed notification simulator — queue, workers, retries and DLQ
 
-**B — Java + JavaScript (30 min):** Java: CompletableFuture | JavaScript: Node.js clustering
+**B — Java + JavaScript (30 min):** Java: CompletableFuture | JS: Node clustering
 
-**C — System design (45 min):** Design distributed notifications
+**C — System design (45 min):** Distributed notifications
 
 **D — DSA (75 min):**
-1. [Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/)
-2. [Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/)
-3. [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/)
-4. [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/)
-5. [Minimum Cost to Connect Two Groups of Points](https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Subsets; Permutations; Combination Sum
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 53
 
 **A — Project (90 min):** Fraud rule engine v2 — rule priority, explainability and versioned rules
 
-**B — Java + JavaScript (30 min):** Java: Streams and functional programming | JavaScript: Promise internals
+**B — Java + JavaScript (30 min):** Java: Streams and functional programming | JS: Promise internals
 
-**C — System design (45 min):** Design a fraud rule engine
+**C — System design (45 min):** Fraud rule engine
 
 **D — DSA (75 min):**
-1. [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/)
-2. [Wildcard Matching](https://leetcode.com/problems/wildcard-matching/)
-3. [Edit Distance](https://leetcode.com/problems/edit-distance/)
-4. [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/)
-5. [Shortest Common Supersequence](https://leetcode.com/problems/shortest-common-supersequence/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Word Search; Palindrome Partitioning; Generate Parentheses
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 54
 
 **A — Project (90 min):** Multi-tenant project management — isolation, quotas and tenant-aware caching
 
-**B — Java + JavaScript (30 min):** Java: SOLID and design patterns review | JavaScript: closures and prototypes review
+**B — Java + JavaScript (30 min):** Java: SOLID/design patterns review | JS: closures/prototypes review
 
-**C — System design (45 min):** Design multi-tenant isolation
+**C — System design (45 min):** Multi-tenant isolation
 
 **D — DSA (75 min):**
-1. [Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/)
-2. [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/)
-3. [Remove Boxes](https://leetcode.com/problems/remove-boxes/)
-4. [Strange Printer](https://leetcode.com/problems/strange-printer/)
-5. [Number of Ways to Wear Different Hats to Each Other](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- DP interval/advanced recognition: Burst Balloons; Minimum Cost to Cut a Stick; Maximal Square
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 55
 
 **A — Project (90 min):** Payment retry orchestration — retry schedule, provider failover and reconciliation
 
-**B — Java + JavaScript (30 min):** Java: thread pools and deadlocks | JavaScript: streams and backpressure
+**B — Java + JavaScript (30 min):** Java: thread pools and deadlocks | JS: streams and backpressure
 
-**C — System design (45 min):** Design payment failure recovery
+**C — System design (45 min):** Payment failure recovery
 
 **D — DSA (75 min):**
-1. [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/)
-2. [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/)
-3. [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/)
-4. [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/)
-5. [Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Heap revision: Find Median from Data Stream; Sliding Window Maximum; IPO
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 56
 
 **A — Project (90 min):** Distributed rate limiter v2 — per-user, per-tenant and global limits
 
-**B — Java + JavaScript (30 min):** Java: rapid revision of collections/concurrency | JavaScript: rapid revision of async/runtime
+**B — Java + JavaScript (30 min):** Java: collections/concurrency review | JS: async/runtime review
 
-**C — System design (45 min):** Design a global distributed rate limiter
+**C — System design (45 min):** Global distributed rate limiter
 
 **D — DSA (75 min):**
-1. LFU Cache — [search on LeetCode](https://leetcode.com/problemset/)
-2. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
-3. [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/)
-4. [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/)
-5. [Maximum Rectangle](https://leetcode.com/problems/maximal-rectangle/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Mixed graph recognition: Network Delay Time; Cheapest Flights; Swim in Rising Water (review, not grind)
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 57
 
 **A — Project (90 min):** Real-time order monitoring — live order state, alerts and operator dashboard
 
-**B — Java + JavaScript (30 min):** Java: mock interview — collections, concurrency and JVM | JavaScript: mock interview — async and React
+**B — Java + JavaScript (30 min):** Java: mock interview — collections/concurrency/JVM | JS: async and React mock
 
-**C — System design (45 min):** Design real-time order monitoring
+**C — System design (45 min):** Real-time order monitoring
 
 **D — DSA (75 min):**
-1. [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/)
-2. Word Ladder II — [search on LeetCode](https://leetcode.com/problemset/)
-3. [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-4. [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
-5. [Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Timed set: one BFS/DFS or topo problem; one Dijkstra problem; review mistakes
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 58
 
 **A — Project (90 min):** Fintech dashboard — balances, transactions, market data and responsive UI
 
-**B — Java + JavaScript (30 min):** Java: coding-round revision | JavaScript: coding-round revision
+**B — Java + JavaScript (30 min):** Java: coding-round revision | JS: coding-round revision
 
-**C — System design (45 min):** Design a digital banking dashboard
+**C — System design (45 min):** Digital banking dashboard
 
 **D — DSA (75 min):**
-1. [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
-2. [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
-3. [Burst Balloons](https://leetcode.com/problems/burst-balloons/)
-4. [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/)
-5. [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Timed mixed set: one array/hash map; one tree; one DP; one heap; one graph
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 59
 
-**A — Project (90 min):** Refactor and performance day — profiling, indexes, caching and test coverage
+**A — Project (90 min):** Refactor/performance — profiling, indexes, caching and test coverage
 
-**B — Java + JavaScript (30 min):** Java: revise weakest core topics | JavaScript: revise weakest core topics
+**B — Java + JavaScript (30 min):** Java: weakest core topics | JS: weakest core topics
 
-**C — System design (45 min):** Design a stock trading platform
+**C — System design (45 min):** Stock trading platform
 
 **D — DSA (75 min):**
-1. Re-solve five previously failed DSA problems
-2. choose from your error log and record why each failed — [search on LeetCode](https://leetcode.com/problemset/)
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Re-solve three failed/slow problems from error log; explain patterns aloud
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Day 60
 
 **A — Project (90 min):** Capstone — end-to-end trading platform with ledger, orders, live updates and audit trail
 
-**B — Java + JavaScript (30 min):** Java: full mock interview | JavaScript: full mock interview
+**B — Java + JavaScript (30 min):** Java: full mock interview | JS: full mock interview
 
-**C — System design (45 min):** Design an end-to-end fintech trading platform
+**C — System design (45 min):** End-to-end fintech trading platform
 
 **D — DSA (75 min):**
-1. Timed mixed set: one array/hash map, one graph, one DP, one heap, and one design/data-structure problem from your weakest areas
 
-**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update your DSA error log.
+- Timed mixed mock: arrays/hash map, tree, graph, DP, heap/design; review every mistake
 
----
+**Daily deliverable:** commit the project milestone, add Java/JS notes, save the system-design write-up, and update the DSA error log.
 
 ## Weekly review checkpoints
 
-- **Day 7:** Review JavaScript runtime basics, SQL CRUD/index basics, and array/string patterns.
-- **Day 14:** Review trees, graphs, SQL joins, transactions, and API design.
-- **Day 21:** Review async processing, queues, chat architecture, and dynamic programming.
-- **Day 28:** Review multi-tenancy, caching, authorization, and graph/heap patterns.
-- **Day 35:** Review money representation, ledger correctness, idempotency, and concurrency.
-- **Day 42:** Review market data, fraud, notifications, retries, and distributed workflows.
-- **Day 49:** Review deployment, reliability, ticket booking, and advanced graph problems.
-- **Day 56:** Run a timed mock and revisit the highest-frequency mistakes.
+- **Day 7:** Arrays, hashing, two pointers, sliding window, JavaScript runtime basics, SQL CRUD/index basics.
+- **Day 14:** Binary search, linked lists, stacks/queues, trees, SQL joins, transactions, API design.
+- **Day 21:** Tree patterns, tries, grids, async processing, queues, chat architecture.
+- **Day 28:** BFS/DFS, cycle detection, bipartite graphs, topological sort, multi-tenancy, caching, authorization.
+- **Day 35:** Dijkstra and shortest-path variants; money representation, ledger correctness, idempotency, concurrency.
+- **Day 42:** Bellman-Ford, Floyd-Warshall, DSU/MST, SCC/Bridges overview; market data, fraud, notifications, retries.
+- **Day 49:** DP foundations, deployment, reliability, ticket booking, advanced graph recognition.
+- **Day 56:** Run a timed mock; revisit the highest-frequency mistakes and graph algorithms from memory.
 - **Day 60:** Complete a full mock interview and present the capstone architecture end to end.
 
 ## System-design answer template
@@ -1188,11 +927,18 @@ For every design question, write your answer in this order:
 
 Maintain `dsa/error-log.md` with columns such as:
 
-| Problem | First attempt | Result | Mistake | Revisit dates |
-|---|---|---|---|---|
-| Example | Day 1 | Needed hint | Missed complement lookup | Day 2, 4, 8, 15, 31 |
+| Problem | First attempt | Result      | Mistake                  | Revisit dates       |
+| ------- | ------------- | ----------- | ------------------------ | ------------------- |
+| Example | Day 1         | Needed hint | Missed complement lookup | Day 2, 4, 8, 15, 31 |
 
 Revisit failed, hinted, or slow problems after **1, 3, 7, 14, and 30 days**. Do not blindly repeat every solved problem.
+
+For every problem, classify the result:
+
+- **Independent:** solved with the right approach and reasonable time.
+- **Hinted:** needed a pattern/implementation hint.
+- **Could not solve:** did not reach the approach.
+- **Slow:** knew the approach but implementation or debugging took too long.
 
 ## Important engineering expectations
 
